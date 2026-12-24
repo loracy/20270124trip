@@ -9,6 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    if(window.localStorage.getItem('naeba-tokyo-2027-big-text-v1') === '1'){
+      document.documentElement.classList.add('big-text');
+    }
+  } catch(e){}
+})();
+</script>
 <style>
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
   :root{
@@ -27,7 +36,8 @@
     }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;font-size:16px}
+  html.big-text{font-size:19.5px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:"Noto Serif TC","Noto Sans TC",serif}
@@ -52,9 +62,9 @@
   .nav button.active{background:var(--blue);color:var(--on-blue)}
   .nav button.active:hover{background:var(--blue)}
   #currentDate{font-variant-numeric:tabular-nums;opacity:.85;font-weight:900}
-  .chev{font-size:.68rem;line-height:1;transition:transform .15s ease}
+  .chev{font-size:1.02rem;line-height:1;transition:transform .15s ease;transform:translateY(1px)}
+  .dropdown.open .chev{transform:translateY(1px) rotate(180deg)}
   .dropdown{position:relative}
-  .dropdown.open .chev{transform:rotate(180deg)}
   .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:30}
   .menu[hidden]{display:none}
   .nav .menu-item{width:100%;justify-content:flex-start;border-radius:11px;padding:10px 12px;gap:10px}
@@ -63,11 +73,50 @@
   .menu-item.selected .menu-date{color:var(--blue-deep)}
   .menu-item .check{margin-left:auto;color:var(--blue);font-weight:900;visibility:hidden}
   .menu-item.selected .check{visibility:visible}
+  /* 「字大」toggle: pinned to the right end of the nav */
+  .nav .font-toggle{margin-left:auto;gap:7px;padding:8px 6px 8px 10px;font-weight:900;color:var(--muted)}
+  .nav .font-toggle:hover{background:var(--sky);color:var(--blue-deep)}
+  .font-toggle .switch{position:relative;flex:none;width:46px;height:27px;border-radius:999px;background:color-mix(in srgb,var(--muted) 32%,var(--surface));border:1.5px solid var(--line);transition:background .18s ease,border-color .18s ease}
+  .font-toggle .switch-knob{position:absolute;left:2px;top:50%;width:21px;height:21px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(15,61,92,.35);transform:translateY(-50%);transition:transform .18s ease}
+  .font-toggle[aria-checked="true"]{color:var(--blue-deep)}
+  .font-toggle[aria-checked="true"] .switch{background:var(--blue);border-color:var(--blue)}
+  .font-toggle[aria-checked="true"] .switch-knob{transform:translate(19px,-50%)}
   @media(max-width:480px){
-    .nav-inner{padding:8px 10px;gap:3px}
-    .nav button{padding:8px 7px;font-size:.86rem;gap:4px}
+    .nav-inner{padding:8px;gap:2px}
+    .nav button{padding:8px 5px;font-size:.84rem;gap:4px}
+    #dayBtn{gap:3px}
     .nav .menu-item{padding:10px 12px}
+    .nav .font-toggle{gap:6px;padding:8px 4px 8px 6px}
+    .font-toggle .switch{width:40px;height:24px}
+    .font-toggle .switch-knob{width:18px;height:18px}
+    .font-toggle[aria-checked="true"] .switch-knob{transform:translate(16px,-50%)}
   }
+
+  /* Big-text mode (「字大」on): root size up, roomier leading and columns */
+  html.big-text body{line-height:1.78}
+  html.big-text .wrap,html.big-text .nav-inner,html.big-text .hero-inner,html.big-text .day-foot-inner{max-width:980px}
+  html.big-text .hero h1{font-size:clamp(30px,7vw,54px)}
+  html.big-text .hero .dates{font-size:16px}
+  html.big-text .nav-inner{row-gap:4px}
+  html.big-text .menu{min-width:236px}
+  html.big-text .tl::before{left:88px}
+  html.big-text .tl>li{grid-template-columns:76px 26px 1fr;padding:10px 0}
+  @media(max-width:560px){
+    html.big-text .tl::before{left:72px}
+    html.big-text .tl>li{grid-template-columns:62px 22px 1fr}
+  }
+  html.big-text .tl .bullets,html.big-text .tl .desc{line-height:1.72}
+  html.big-text .tl .bullets li{margin:4px 0}
+  html.big-text .tag{padding:2px 11px}
+  html.big-text .steps li{line-height:1.72;padding:11px 0}
+  html.big-text .steps li::before{width:30px;height:30px}
+  html.big-text .card{padding:22px}
+  html.big-text .todo-check{width:26px;height:26px}
+  html.big-text .todo-list>li{padding:18px 20px}
+  html.big-text .foot-title{white-space:normal;line-height:1.45}
+  html.big-text .foot-icon{width:34px;height:34px}
+  html.big-text .foot-bullets{line-height:1.72;max-height:46vh;overflow-y:auto}
+  html.big-text .foot-bullets li{margin:5px 0}
 
   /* Pages: one visible at a time */
   .page{padding-top:26px}
@@ -186,6 +235,7 @@
   <button type="button" class="tab-btn" data-target="customs">入出境</button>
   <button type="button" class="tab-btn" data-target="roles">姐弟分工</button>
   <button type="button" class="tab-btn" data-target="todo">行前待辦</button>
+  <button type="button" class="font-toggle" id="fontToggle" role="switch" aria-checked="false" aria-label="字大"><span class="font-toggle-label" aria-hidden="true">字大</span><span class="switch" aria-hidden="true"><span class="switch-knob"></span></span></button>
 </div></nav>
 
 <main class="wrap">
@@ -537,6 +587,21 @@
       if(li) li.classList.toggle('done', box.checked);
       saveTodoState();
     });
+  });
+
+  var BIG_TEXT_KEY = 'naeba-tokyo-2027-big-text-v1';
+  var fontToggle = document.getElementById('fontToggle');
+  function syncFontToggle(){
+    fontToggle.setAttribute('aria-checked',
+      document.documentElement.classList.contains('big-text') ? 'true' : 'false');
+  }
+  syncFontToggle();
+  fontToggle.addEventListener('click', function(){
+    var on = document.documentElement.classList.toggle('big-text');
+    syncFontToggle();
+    try { window.localStorage.setItem(BIG_TEXT_KEY, on ? '1' : '0'); } catch(e){}
+    updateLodgingSpace();
+    if(window.requestAnimationFrame){ requestAnimationFrame(updateLodgingSpace); }
   });
 
   var initial = (location.hash || '').replace('#', '');
