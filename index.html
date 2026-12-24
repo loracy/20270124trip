@@ -97,7 +97,7 @@
   .tl .desc{color:var(--muted);font-size:.9rem;line-height:1.6}
   .warn{display:inline-block;margin:5px 0 3px;background:var(--red-soft);color:var(--red);border:2px solid var(--red);border-radius:10px;padding:4px 14px;font-weight:900;font-size:1rem;letter-spacing:.02em}
   .warn small{display:block;font-size:.78rem;font-weight:700;line-height:1.45;margin-top:1px}
-  .tl .desc a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+  .tl .desc a,.tl .bullets a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 
   /* Lodging bar pinned to the bottom of the screen, collapsed by default */
   .day-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px rgba(15,61,92,.14);font-size:.92rem}
@@ -190,17 +190,17 @@
   <section class="page day" id="day-0124" aria-label="1/24 Day1 行程">
     <h2 class="day-title">1/24（日）Day1</h2>
     <ul class="tl">
-      <li class="key"><span class="time">02:30</span><span class="dot"></span><div><span class="what">捷星 GK012 桃園機場第1航廈起飛</span>
+      <li class="key"><span class="time">02:30</span><span class="dot"></span><div><span class="what">捷星 GK012 桃園機場(T1)起飛</span>
         <ul class="bullets">
           <li>到雪場時還無法住進房間，建議可以把羊毛內衣先穿在衣服裡面</li>
           <li>手提 7kg，托運 20kg</li>
           <li>需協助媽媽辦理入境登記</li>
         </ul></div></li>
-      <li><span class="time">06:35</span><span class="dot"></span><div><span class="what">抵達成田機場第3航廈</span>
+      <li><span class="time">06:35</span><span class="dot"></span><div><span class="what">抵達成田機場(T3)</span>
         <ul class="bullets">
           <li>媽姐弟領行李、蘿拉先出境兌換 Skyliner 車票</li>
         </ul></div></li>
-      <li class="key"><span class="time">07:30</span><span class="dot"></span><div><span class="what">Skyliner 成田機場 → 京成上野站</span><div class="desc">成田第3航廈沒有車站，先步行或搭免費接駁巴士到第2航廈，Skyliner 從機場第2航廈站 07:34 出發，08:18 抵達京成上野站，走路至 JR 上野站約 5–7 分鐘，再接 08:36 新幹線。</div></div></li>
+      <li class="key"><span class="time">07:30</span><span class="dot"></span><div><span class="what">Skyliner 成田機場(T3) → 京成上野站</span><div class="desc">成田機場(T3)沒有車站，先步行或搭免費接駁巴士到成田機場(T2)，Skyliner 從機場第2航廈站 07:34 出發，08:18 抵達京成上野站，走路至 JR 上野站約 5–7 分鐘，再接 08:36 新幹線。</div></div></li>
       <li class="key"><span class="time">08:36</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 81 上野 → 越後湯澤</span><span class="tag green">指定席</span><div class="desc">09:44 抵達越後湯澤。</div></div></li>
       <li class="key"><span class="time">10:10</span><span class="dot"></span><div><span class="what">越後湯澤站東口搭接駁車 → 苗場王子飯店</span><span class="tag green">已預約成功</span><div class="desc">10:50 抵達飯店。房間 15:00 入住，先寄放行李、換裝備。</div></div></li>
       <li><span class="time">11:00</span><span class="dot"></span><div><span class="what">租雪具、雪衣</span></div></li>
@@ -228,8 +228,13 @@
       <li class="key"><span class="time">09:00</span><span class="dot"></span><div><span class="what">上雪道</span><div><span class="warn">⚠ 最晚滑到 16:15<small>否則將趕不上接駁車</small></span></div><div class="desc">不滑雪的人在飯店泡溫泉、用餐休息。</div></div></li>
       <li><span class="time">16:30</span><span class="dot"></span><div><span class="what">泡溫泉、換衣服、還雪具、領行李</span></div></li>
       <li class="key"><span class="time">18:15</span><span class="dot"></span><div><span class="what">接駁車 苗場王子飯店 → 越後湯澤站</span><div class="desc">18:55 抵達車站。</div></div></li>
-      <li class="key"><span class="time">19:15</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 414 越後湯澤 → 上野</span><span class="tag amber">自由席</span><div class="desc">提早到月台排隊；20:34 抵達上野，前往下谷的 Yadoya Uguisu 入住（自助入住）。</div></div></li>
-      <li><span class="time">21:30</span><span class="dot"></span><div><span class="what">焼貝うぐいす（Yakigai Uguisu）</span><span class="tag green">居酒屋</span><div class="desc">貝類專門居酒屋，台東區根岸1-3-21，鶯谷站步行約2分鐘；週一營業至23:00。<a href="https://tabelog.com/tw/tokyo/A1311/A131104/13132969/" target="_blank" rel="noopener noreferrer">Tabelog</a></div></div></li>
+      <li class="key"><span class="time">19:15</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 414 越後湯澤 → 上野</span><span class="tag amber">自由席</span><div class="desc">提早到月台排隊；20:34 抵達上野，前往入谷的 Yadoya Uguisu 入住（自助入住）。</div></div></li>
+      <li><span class="time">21:30</span><span class="dot"></span><div><span class="what">焼貝うぐいす（Yakigai Uguisu）</span><span class="tag amber">無訂位</span>
+        <ul class="bullets">
+          <li>週一營業至23:00</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%B2%9D%E3%81%86%E3%81%90%E3%81%84%E3%81%99" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+          <li><a href="https://tabelog.com/tw/tokyo/A1311/A131104/13132969/" target="_blank" rel="noopener noreferrer">Tabelog</a></li>
+        </ul></div></li>
     </ul>
     <div class="day-foot"><div class="day-foot-inner">
       <button type="button" class="foot-toggle" aria-expanded="false" aria-controls="lodging-details-0125"><span class="foot-title">住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 1 晚</span><span class="foot-icon" aria-hidden="true">+</span></button>
@@ -295,12 +300,18 @@
   <section class="page day" id="day-0128" aria-label="1/28 Day5 行程" hidden>
     <h2 class="day-title">1/28（四）Day5</h2>
     <ul class="tl">
-      <li><span class="time">早上</span><span class="dot"></span><div><span class="what">早餐、最後打包</span><div class="desc">退稅商品隨身帶著，不要先塞進要託運的行李箱（見「入出境」）。</div></div></li>
-      <li><span class="time">09:00</span><span class="dot"></span><div><span class="what">Yadoya Uguisu 退房出發</span><div class="desc">前往京成上野站；拖行李可搭一站山手線到上野再走過去，或叫計程車。</div></div></li>
-      <li class="key"><span class="time">09:30</span><span class="dot"></span><div><span class="what">Skyliner 京成上野 → 成田機場</span><div class="desc">10:15 抵達成田機場第2航廈站，再步行或搭免費接駁巴士到第3航廈（捷星報到櫃檯在第3航廈）。</div></div></li>
+      <li><span class="time">09:00</span><span class="dot"></span><div><span class="what">Yadoya Uguisu 退房出發</span>
+        <ul class="bullets">
+          <li>退稅商品隨身帶著，不要塞進託運行李箱。</li>
+          <li>搭一站山手線到京成上野駅搭 Skyliner</li>
+        </ul></div></li>
+      <li class="key"><span class="time">09:30</span><span class="dot"></span><div><span class="what">Skyliner 京成上野 → 成田機場(T3)</span>
+        <ul class="bullets">
+          <li>10:15 抵達成田機場(第2航廈)，再步行或搭免費接駁巴士到第3航廈</li>
+        </ul></div></li>
       <li class="key"><span class="time">抵達後</span><span class="dot"></span><div><span class="what">先辦退稅海關確認，再報到託運</span><span class="tag red">順序重要</span><div class="desc">退稅商品隨身帶著，先到海關退稅櫃檯／自助機掃護照確認，之後才能打包託運。</div></div></li>
-      <li class="key"><span class="time">12:30</span><span class="dot"></span><div><span class="what">捷星 GK015 成田機場第3航廈起飛</span></div></li>
-      <li><span class="time">15:45</span><span class="dot"></span><div><span class="what">抵達桃園機場第1航廈，回家休息</span></div></li>
+      <li class="key"><span class="time">12:30</span><span class="dot"></span><div><span class="what">捷星 GK015 成田機場(T3)起飛</span></div></li>
+      <li><span class="time">15:45</span><span class="dot"></span><div><span class="what">抵達桃園機場(T1)，回家休息</span></div></li>
     </ul>
   </section>
 
@@ -308,26 +319,26 @@
     <div class="sec-head"><h2>入出境</h2><span class="sub">出發前和回程當天要做的動作</span></div>
     <div class="grid2">
       <div class="card">
-        <h3>入境日本（1/24 桃園第1航廈 → 成田第3航廈）</h3>
+        <h3>入境日本（1/24 桃園機場(T1) → 成田機場(T3)）</h3>
         <ol class="steps">
           <li><span><b>出發前先上 Visit Japan Web 登記</b>：填好入境審查與海關申報資料，取得 QR Code，截圖或存好，每個人都要登記。<a class="step-link" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web" target="_blank" rel="noopener noreferrer">https://services.digital.go.jp/zh-cmn-hant/visit-japan-web</a></span></li>
-          <li><span><b>護照隨身帶好</b>，抵達成田機場第3航廈後跟著指標前往入境審查，出示護照與 QR Code。</span></li>
+          <li><span><b>護照隨身帶好</b>，抵達成田機場(T3)後跟著指標前往入境審查，出示護照與 QR Code。</span></li>
           <li><span><b>領行李後過海關</b>，出示海關申報 QR Code。</span></li>
-          <li><span><b>出關後直接去兌換 Skyliner</b>：成田第3航廈沒有車站，先步行或搭免費接駁巴士到第2航廈，Skyliner 在機場第2航廈站搭乘；這天要銜接 08:36 的新幹線，入境後不要逗留。</span></li>
+          <li><span><b>出關後直接去兌換 Skyliner</b>：成田機場(T3)沒有車站，先步行或搭免費接駁巴士到成田機場(T2)，Skyliner 在機場第2航廈站搭乘；這天要銜接 08:36 的新幹線，入境後不要逗留。</span></li>
         </ol>
       </div>
       <div class="card">
-        <h3>出境退稅（購物時＋1/28 成田第3航廈 → 桃園第1航廈）</h3>
+        <h3>出境退稅（購物時＋1/28 成田機場(T3) → 桃園機場(T1)）</h3>
         <ol class="steps">
           <li><span><b>購物時先付含稅價</b>：新制不在店裡直接扣稅。</span></li>
           <li><span><b>購物當天在店內登記退稅方式</b>：帶護照到店內免稅櫃檯完成登記，收據留好。</span></li>
           <li><span><b>退稅商品隨身帶著</b>，不要先塞進要託運的行李箱。</span></li>
-          <li><span><b>1/28 到成田後，先到第3航廈海關退稅櫃檯／自助機掃護照確認</b>：Skyliner 停機場第2航廈站，下車後步行或搭免費接駁巴士到第3航廈，退稅確認和捷星報到都在第3航廈；確認完才能把商品打包、辦理報到託運。</span></li>
-          <li><span><b>預留時間</b>：退稅確認要排隊，10:15 抵達成田第2航廈站後先前往第3航廈辦這件事，再去報到。</span></li>
+          <li><span><b>1/28 到成田後，先到成田機場(T3)海關退稅櫃檯／自助機掃護照確認</b>：Skyliner 停機場第2航廈站，下車後步行或搭免費接駁巴士到成田機場(T3)，退稅確認和捷星報到都在成田機場(T3)；確認完才能把商品打包、辦理報到託運。</span></li>
+          <li><span><b>預留時間</b>：退稅確認要排隊，10:15 抵達機場第2航廈站後先前往成田機場(T3)辦這件事，再去報到。</span></li>
         </ol>
       </div>
     </div>
-    <div class="callout"><b>記住順序：</b>1/28 在成田第3航廈是「先退稅確認、後託運」；回程抵達桃園機場第1航廈。退稅商品如果先託運了，就沒辦法完成確認。</div>
+    <div class="callout"><b>記住順序：</b>1/28 在成田機場(T3)是「先退稅確認、後託運」；回程抵達桃園機場(T1)。退稅商品如果先託運了，就沒辦法完成確認。</div>
   </section>
 
   <section class="page" id="roles" aria-label="姐弟分工" hidden>
