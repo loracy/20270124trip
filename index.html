@@ -134,6 +134,13 @@
   .callout{border-radius:16px;padding:15px 18px;margin-top:16px;font-size:.94rem;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
   .callout b{color:var(--amber)}
 
+  /* Roles page */
+  .role-list{list-style:none;margin:10px 0 0;padding:0}
+  .role-list>li{position:relative;padding:9px 0 9px 20px;border-top:1px dashed var(--line);font-weight:700;line-height:1.55}
+  .role-list>li:first-child{border-top:none}
+  .role-list>li::before{content:"•";position:absolute;left:4px;color:var(--blue);font-weight:900}
+  .role-link{display:block;margin-top:2px;font-weight:500;font-size:.9rem;color:var(--blue);text-underline-offset:3px;word-break:break-all}
+
   /* To-do page */
   .todo-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .todo-list>li{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-top:1px solid var(--line)}
@@ -347,7 +354,24 @@
 
   <section class="page" id="roles" aria-label="姐弟分工" hidden>
     <div class="sec-head"><h2>姐弟分工</h2></div>
-    <div class="card"><p class="pending">待補</p></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>【弟】</h3>
+        <ul class="role-list">
+          <li>確保媽媽能順利透過 Visit Japan Web 入境<a class="role-link" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web" target="_blank" rel="noopener noreferrer">https://services.digital.go.jp/zh-cmn-hant/visit-japan-web</a></li>
+          <li>旅程中確保大家的行李沒有遺漏</li>
+          <li>幫大家購買好5天4夜的 E-sim</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>【姐】</h3>
+        <ul class="role-list">
+          <li>攜帶適量的行動充電器，確保大家手機不能沒有電</li>
+          <li>確保媽媽擁有並能順利使用交通卡</li>
+          <li>確保媽媽出境時能順利退稅</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="todo" aria-label="行前待辦" hidden>
