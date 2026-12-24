@@ -90,6 +90,8 @@
   @media(max-width:560px){.tl>li{grid-template-columns:50px 22px 1fr}}
   .tl .bullets{margin:4px 0 0;padding-left:1.2em;color:var(--muted);font-size:.9rem;line-height:1.6}
   .tl .bullets li{margin:2px 0}
+  .tl ol.numbered{list-style:decimal;padding-left:1.5em}
+  .tl ol.numbered li::marker{font-weight:700;color:var(--blue-deep)}
   .tl .time{font-weight:900;color:var(--blue-deep);font-size:.92rem;text-align:right;padding-top:1px;font-variant-numeric:tabular-nums}
   .tl .dot{width:13px;height:13px;border-radius:50%;background:var(--bg);border:3.5px solid var(--blue);margin:6px auto 0;z-index:1}
   .tl li.key .dot{border-color:var(--red)}
@@ -257,10 +259,13 @@
     <h2 class="day-title">1/26（二）Day3</h2>
     <ul class="tl">
         <li class="key"><span class="time">09:00</span><span class="dot"></span><div><span class="what">築地場外市場</span><div class="desc">逛到約 11:30–12:00，海鮮丼、壽司、玉子燒邊走邊吃；找有座位的店坐下來吃一碗再慢慢逛</div></div></li>
-        <li><span class="time">12:00</span><span class="dot"></span><div><span class="what">咖啡廳 BONGEN COFFEE GINZA</span>
-          <ul class="bullets">
-            <li><a href="https://www.google.com/maps/search/?api=1&query=BONGEN+COFFEE+GINZA" target="_blank" rel="noopener noreferrer">Google Map</a></li>
-          </ul></div></li>
+        <li><span class="time">12:00</span><span class="dot"></span><div><span class="what">探咖啡廳</span>
+          <ol class="bullets numbered">
+            <li>X coffee GINZA | <a href="https://www.google.com/maps/search/?api=1&query=X+coffee+GINZA+%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+            <li>BONGEN COFFEE GINZA | <a href="https://www.google.com/maps/search/?api=1&query=BONGEN+COFFEE+GINZA+%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+            <li>Turret COFFEE | <a href="https://www.google.com/maps/search/?api=1&query=Turret+COFFEE+%E7%AF%89%E5%9C%B0" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+            <li>GLITCH COFFEE &amp; ROASTERS GINZA | <a href="https://www.google.com/maps/search/?api=1&query=GLITCH+COFFEE+%26+ROASTERS+GINZA+%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+          </ol></div></li>
         <li><span class="time">下午</span><span class="dot"></span><div><span class="what">在銀座一帶逛街</span></div></li>
         <li><span class="time">傍晚</span><span class="dot"></span><div><span class="what">Fuglen Asakusa 喝咖啡</span><span class="tag green">咖啡廳</span><div class="desc">就在淺草寺附近，營業到 21:00；想吃招牌挪威鬆餅，記得 18:00 前點餐</div></div></li>
         <li><span class="time">晚上</span><span class="dot"></span><div><span class="what">居酒屋晚餐</span><span class="tag amber">待定</span><div class="desc">座江戸（淺草）或 ウメ子の家 上野駅前店，二選一尚未定案</div></div></li>
