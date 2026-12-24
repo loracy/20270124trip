@@ -16,7 +16,7 @@
     --line:#d8e3ec; --blue:#1d5f8a; --blue-deep:#0f3d5c; --sky:#dceef8; --on-blue:#ffffff;
     --red:#c93a2e; --red-soft:#fdecea; --amber:#9a6508; --amber-soft:#fdf3dd;
     --green:#1e7a4f; --green-soft:#e6f4ec; --shadow:0 10px 30px rgba(15,61,92,.10);
-    --lodging-h:150px;
+    --lodging-h:64px;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -64,8 +64,8 @@
   .menu-item .check{margin-left:auto;color:var(--blue);font-weight:900;visibility:hidden}
   .menu-item.selected .check{visibility:visible}
   @media(max-width:480px){
-    .nav-inner{padding:8px 12px;gap:4px}
-    .nav button{padding:8px 10px;font-size:.88rem;gap:5px}
+    .nav-inner{padding:8px 10px;gap:3px}
+    .nav button{padding:8px 7px;font-size:.86rem;gap:4px}
     .nav .menu-item{padding:10px 12px}
   }
 
@@ -105,14 +105,21 @@
   .warn small{display:block;font-size:.78rem;font-weight:700;line-height:1.45;margin-top:1px}
   .tl .desc a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 
-  /* Lodging bar pinned to the bottom of the screen */
+  /* Lodging bar pinned to the bottom of the screen, collapsed by default */
   .day-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px rgba(15,61,92,.14);font-size:.92rem}
-  .day-foot-inner{max-width:920px;margin:0 auto;padding:12px 18px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  .day-foot-inner{max-width:920px;margin:0 auto;padding:6px 18px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .day-foot b{color:var(--blue-deep)}
-  .foot-bullets{display:block;list-style:none;margin:4px 0 0;padding:0;color:var(--muted);line-height:1.55}
+  .foot-toggle{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px 0}
+  .foot-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .foot-icon{flex:none;width:30px;height:30px;border:1.5px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface2);color:var(--blue-deep);font-size:1.25rem;font-weight:500;line-height:1;transition:background .18s ease,border-color .18s ease}
+  .foot-toggle:hover .foot-icon{background:var(--sky);border-color:var(--blue)}
+  .day-foot.expanded .foot-icon{background:var(--sky);border-color:var(--blue)}
+  .foot-bullets{display:block;list-style:none;margin:2px 0 8px;padding:0;color:var(--muted);line-height:1.55}
+  .foot-bullets[hidden]{display:none!important}
   .foot-bullets li{margin:2px 0}
   .foot-bullets li::before{content:"• ";color:var(--blue);font-weight:900}
   .foot-bullets a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+  .pending{margin:0;color:var(--muted);font-weight:700}
 
   /* Customs page */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -141,12 +148,16 @@
     .wrap{padding-bottom:24px}
     .page[hidden]{display:block!important}
     .day-foot{position:static;box-shadow:none;margin-top:16px;border:1px solid var(--line);border-radius:14px}
+    .foot-icon{display:none}
+    .foot-bullets[hidden]{display:block!important}
     .card,.todo-list{box-shadow:none}
   }
 </style>
 <noscript><style>
   .page[hidden]{display:block!important}
   .day-foot{position:static;margin-top:16px;border:1px solid var(--line);border-radius:14px}
+  .foot-icon{display:none}
+  .foot-bullets[hidden]{display:block!important}
   .menu{display:none}
   .wrap{padding-bottom:56px}
 </style></noscript>
@@ -163,7 +174,7 @@
 
 <nav class="nav" aria-label="頁面導覽"><div class="nav-inner">
   <div class="dropdown" id="dayDropdown">
-    <button type="button" id="dayBtn" class="active" aria-haspopup="true" aria-expanded="false" aria-controls="dayMenu">每日行程 <span id="currentDate">01/24</span><span class="chev" aria-hidden="true">▾</span></button>
+    <button type="button" id="dayBtn" class="active" aria-haspopup="true" aria-expanded="false" aria-controls="dayMenu">行程 <span id="currentDate">01/24</span><span class="chev" aria-hidden="true">▾</span></button>
     <div class="menu" id="dayMenu" role="menu" aria-label="選擇日期" hidden>
       <button type="button" class="menu-item selected" role="menuitemradio" aria-checked="true" data-target="day-0124" data-date="01/24"><span class="menu-date">01/24</span><span class="menu-sub">週日 · Day1</span><span class="check" aria-hidden="true">✓</span></button>
       <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-target="day-0125" data-date="01/25"><span class="menu-date">01/25</span><span class="menu-sub">週一 · Day2</span><span class="check" aria-hidden="true">✓</span></button>
@@ -172,7 +183,8 @@
       <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-target="day-0128" data-date="01/28"><span class="menu-date">01/28</span><span class="menu-sub">週四 · Day5</span><span class="check" aria-hidden="true">✓</span></button>
     </div>
   </div>
-  <button type="button" class="tab-btn" data-target="customs">入境出境須知</button>
+  <button type="button" class="tab-btn" data-target="customs">入出境</button>
+  <button type="button" class="tab-btn" data-target="roles">姐弟分工</button>
   <button type="button" class="tab-btn" data-target="todo">行前待辦</button>
 </div></nav>
 
@@ -202,8 +214,9 @@
         </ul></div></li>
       <li><span class="time">晚上</span><span class="dot"></span><div><span class="what">飯店晚餐＋泡湯</span><div class="desc">自行決定要不要夜滑。</div></div></li>
     </ul>
-    <div class="day-foot"><div class="day-foot-inner"><span>住宿：<b>苗場王子飯店</b>（2間房）</span>
-      <ul class="foot-bullets">
+    <div class="day-foot"><div class="day-foot-inner">
+      <button type="button" class="foot-toggle" aria-expanded="false" aria-controls="lodging-details-0124"><span class="foot-title">住宿：<b>苗場王子飯店</b>（2間房）</span><span class="foot-icon" aria-hidden="true">+</span></button>
+      <ul class="foot-bullets" id="lodging-details-0124" hidden>
         <li>還差溫泉稅未付，需現場付款</li>
         <li>未加購早餐，可以現場櫃台加購</li>
         <li>下午3點才能 check in</li>
@@ -221,11 +234,18 @@
       <li class="key"><span class="time">19:15</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 414 越後湯澤 → 上野</span><span class="tag amber">自由席</span><div class="desc">提早到月台排隊；20:34 抵達上野，前往下谷的 Yadoya Uguisu 入住（自助入住）。</div></div></li>
       <li><span class="time">21:30</span><span class="dot"></span><div><span class="what">焼貝うぐいす（Yakigai Uguisu）</span><span class="tag green">居酒屋</span><div class="desc">貝類專門居酒屋，台東區根岸1-3-21，鶯谷站步行約2分鐘；週一營業至23:00。<a href="https://tabelog.com/tw/tokyo/A1311/A131104/13132969/" target="_blank" rel="noopener noreferrer">Tabelog</a></div></div></li>
     </ul>
-    <div class="day-foot"><div class="day-foot-inner"><span>住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 1 晚</span>
-      <ul class="foot-bullets">
+    <div class="day-foot"><div class="day-foot-inner">
+      <button type="button" class="foot-toggle" aria-expanded="false" aria-controls="lodging-details-0125"><span class="foot-title">住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 1 晚</span><span class="foot-icon" aria-hidden="true">+</span></button>
+      <ul class="foot-bullets" id="lodging-details-0125" hidden>
         <li>還差住宿稅未付，需現場付款</li>
         <li>無早餐</li>
-        <li><a href="https://maps.app.goo.gl/Uvqz6x2XPKHds9P38" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+        <li>地址：東京都台東區下谷2-5-7</li>
+        <li><a href="https://maps.app.goo.gl/gG7w5NiB4NqNvBu96" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+        <li>正面玄關暗證號碼：呼出1234</li>
+        <li>WiFi SSID：UGUISU／PW：yadoya8108</li>
+        <li>自助 check-in：15:00 前可事前登記住宿者資訊，15:00 後可辦理 check-in 手續</li>
+        <li><a href="https://www.onestayapp.com/s/kSAwZFf" target="_blank" rel="noopener noreferrer">check-in 連結</a></li>
+        <li>住宿期間寢具更換／清掃為付費服務，需前一天 10:00 前訊息聯絡</li>
       </ul></div></div>
   </section>
 
@@ -244,9 +264,16 @@
         <figcaption>淺草寺夜間點燈 — 1/26 傍晚</figcaption>
       </figure>
     </div>
-    <div class="day-foot"><div class="day-foot-inner"><span>住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 2 晚</span>
-      <ul class="foot-bullets">
-        <li><a href="https://maps.app.goo.gl/Uvqz6x2XPKHds9P38" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+    <div class="day-foot"><div class="day-foot-inner">
+      <button type="button" class="foot-toggle" aria-expanded="false" aria-controls="lodging-details-0126"><span class="foot-title">住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 2 晚</span><span class="foot-icon" aria-hidden="true">+</span></button>
+      <ul class="foot-bullets" id="lodging-details-0126" hidden>
+        <li>地址：東京都台東區下谷2-5-7</li>
+        <li><a href="https://maps.app.goo.gl/gG7w5NiB4NqNvBu96" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+        <li>正面玄關暗證號碼：呼出1234</li>
+        <li>WiFi SSID：UGUISU／PW：yadoya8108</li>
+        <li>自助 check-in：15:00 前可事前登記住宿者資訊，15:00 後可辦理 check-in 手續</li>
+        <li><a href="https://www.onestayapp.com/s/kSAwZFf" target="_blank" rel="noopener noreferrer">check-in 連結</a></li>
+        <li>住宿期間寢具更換／清掃為付費服務，需前一天 10:00 前訊息聯絡</li>
       </ul></div></div>
   </section>
 
@@ -267,16 +294,23 @@
         <figcaption>MoN Takanawa — 1/27 上午</figcaption>
       </figure>
     </div>
-    <div class="day-foot"><div class="day-foot-inner"><span>住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 3 晚</span>
-      <ul class="foot-bullets">
-        <li><a href="https://maps.app.goo.gl/Uvqz6x2XPKHds9P38" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+    <div class="day-foot"><div class="day-foot-inner">
+      <button type="button" class="foot-toggle" aria-expanded="false" aria-controls="lodging-details-0127"><span class="foot-title">住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 3 晚</span><span class="foot-icon" aria-hidden="true">+</span></button>
+      <ul class="foot-bullets" id="lodging-details-0127" hidden>
+        <li>地址：東京都台東區下谷2-5-7</li>
+        <li><a href="https://maps.app.goo.gl/gG7w5NiB4NqNvBu96" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+        <li>正面玄關暗證號碼：呼出1234</li>
+        <li>WiFi SSID：UGUISU／PW：yadoya8108</li>
+        <li>自助 check-in：15:00 前可事前登記住宿者資訊，15:00 後可辦理 check-in 手續</li>
+        <li><a href="https://www.onestayapp.com/s/kSAwZFf" target="_blank" rel="noopener noreferrer">check-in 連結</a></li>
+        <li>住宿期間寢具更換／清掃為付費服務，需前一天 10:00 前訊息聯絡</li>
       </ul></div></div>
   </section>
 
   <section class="page day" id="day-0128" aria-label="1/28 Day5 行程" hidden>
     <h2 class="day-title">1/28（四）Day5</h2>
     <ul class="tl">
-      <li><span class="time">早上</span><span class="dot"></span><div><span class="what">早餐、最後打包</span><div class="desc">退稅商品隨身帶著，不要先塞進要託運的行李箱（見「入境出境須知」）。</div></div></li>
+      <li><span class="time">早上</span><span class="dot"></span><div><span class="what">早餐、最後打包</span><div class="desc">退稅商品隨身帶著，不要先塞進要託運的行李箱（見「入出境」）。</div></div></li>
       <li><span class="time">約 09:00</span><span class="dot"></span><div><span class="what">Yadoya Uguisu 退房出發</span><div class="desc">前往京成上野站；拖行李可搭一站山手線到上野再走過去，或叫計程車。</div></div></li>
       <li class="key"><span class="time">約 09:30</span><span class="dot"></span><div><span class="what">Skyliner 京成上野 → 成田機場</span><div class="desc">約 10:15 抵達成田。</div></div></li>
       <li class="key"><span class="time">抵達後</span><span class="dot"></span><div><span class="what">先辦退稅海關確認，再報到託運</span><span class="tag red">順序重要</span><div class="desc">退稅商品隨身帶著，先到海關退稅櫃檯／自助機掃護照確認，之後才能打包託運。</div></div></li>
@@ -285,8 +319,8 @@
     </ul>
   </section>
 
-  <section class="page" id="customs" aria-label="入境出境須知" hidden>
-    <div class="sec-head"><h2>入境出境須知</h2><span class="sub">出發前和回程當天要做的動作</span></div>
+  <section class="page" id="customs" aria-label="入出境" hidden>
+    <div class="sec-head"><h2>入出境</h2><span class="sub">出發前和回程當天要做的動作</span></div>
     <div class="grid2">
       <div class="card">
         <h3>入境日本（1/24 成田）</h3>
@@ -311,6 +345,11 @@
     <div class="callout"><b>記住順序：</b>1/28 在成田是「先退稅確認、後託運」。退稅商品如果先託運了，就沒辦法完成確認。</div>
   </section>
 
+  <section class="page" id="roles" aria-label="姐弟分工" hidden>
+    <div class="sec-head"><h2>姐弟分工</h2></div>
+    <div class="card"><p class="pending">待補</p></div>
+  </section>
+
   <section class="page" id="todo" aria-label="行前待辦" hidden>
     <div class="sec-head"><h2>行前待辦</h2><span class="sub">出發前先處理</span></div>
     <ul class="todo-list">
@@ -333,6 +372,7 @@
   var currentDate = document.getElementById('currentDate');
   var menuItems = Array.prototype.slice.call(menu.querySelectorAll('.menu-item'));
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var footToggles = Array.prototype.slice.call(document.querySelectorAll('.foot-toggle'));
 
   function updateLodgingSpace(){
     var active = null;
@@ -340,6 +380,22 @@
     var foot = active ? active.querySelector('.day-foot') : null;
     var h = foot ? foot.offsetHeight : 0;
     document.documentElement.style.setProperty('--lodging-h', h + 'px');
+  }
+
+  function setFootExpanded(toggle, expanded){
+    var details = document.getElementById(toggle.getAttribute('aria-controls'));
+    var foot = toggle.closest ? toggle.closest('.day-foot') : null;
+    var icon = toggle.querySelector('.foot-icon');
+    toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    if(details) details.hidden = !expanded;
+    if(icon) icon.textContent = expanded ? '−' : '+';
+    if(foot) foot.classList.toggle('expanded', expanded);
+    updateLodgingSpace();
+    if(window.requestAnimationFrame){ requestAnimationFrame(updateLodgingSpace); }
+  }
+
+  function collapseAllFooters(){
+    footToggles.forEach(function(toggle){ setFootExpanded(toggle, false); });
   }
 
   function closeMenu(){
@@ -357,6 +413,7 @@
   function showPage(id, scroll){
     var isDay = id.indexOf('day-') === 0;
     pages.forEach(function(p){ p.hidden = (p.id !== id); });
+    collapseAllFooters();
     dayBtn.classList.toggle('active', isDay);
     tabBtns.forEach(function(btn){
       var on = btn.getAttribute('data-target') === id;
@@ -409,6 +466,12 @@
   tabBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       showPage(btn.getAttribute('data-target'), true);
+    });
+  });
+
+  footToggles.forEach(function(toggle){
+    toggle.addEventListener('click', function(){
+      setFootExpanded(toggle, toggle.getAttribute('aria-expanded') !== 'true');
     });
   });
 
