@@ -102,12 +102,15 @@
   .tl .what{font-weight:700;line-height:1.5}
   .tl .desc{color:var(--muted);font-size:.9rem;line-height:1.6}
   .warn{display:inline-block;margin:5px 0 3px;background:var(--red-soft);color:var(--red);border:2px solid var(--red);border-radius:10px;padding:4px 14px;font-weight:900;font-size:1rem;letter-spacing:.02em}
+  .warn small{display:block;font-size:.78rem;font-weight:700;line-height:1.45;margin-top:1px}
+  .tl .desc a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 
   /* Lodging bar pinned to the bottom of the screen */
   .day-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 28px rgba(15,61,92,.14);font-size:.92rem}
   .day-foot-inner{max-width:920px;margin:0 auto;padding:12px 18px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .day-foot b{color:var(--blue-deep)}
-  .foot-bullets{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:4px 0 0;padding:0;color:var(--muted);line-height:1.55}
+  .foot-bullets{display:block;list-style:none;margin:4px 0 0;padding:0;color:var(--muted);line-height:1.55}
+  .foot-bullets li{margin:2px 0}
   .foot-bullets li::before{content:"• ";color:var(--blue);font-weight:900}
   .foot-bullets a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 
@@ -132,8 +135,6 @@
   .todo-text{font-weight:700;line-height:1.55}
   .todo-link{display:block;margin-top:2px;font-weight:500;font-size:.9rem;color:var(--blue);text-underline-offset:3px;word-break:break-all}
 
-  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.86rem}
-  footer p{margin:4px 0}
   @media print{
     .nav{display:none}
     body{background:#fff}
@@ -172,7 +173,7 @@
     </div>
   </div>
   <button type="button" class="tab-btn" data-target="customs">入境出境須知</button>
-  <button type="button" class="tab-btn" data-target="todo">尚待辦事項</button>
+  <button type="button" class="tab-btn" data-target="todo">行前待辦</button>
 </div></nav>
 
 <main class="wrap">
@@ -213,12 +214,12 @@
     <h2 class="day-title">1/25（一）Day2</h2>
     <ul class="tl">
       <li><span class="time">08:00</span><span class="dot"></span><div><span class="what">早餐</span></div></li>
-      <li><span class="time">09:00</span><span class="dot"></span><div><span class="what">退房（行李寄放在櫃檯）</span></div></li>
-      <li class="key"><span class="time">09:15</span><span class="dot"></span><div><span class="what">上雪道</span><div><span class="warn">⚠ 最晚滑到 16:15，否則將無法趕上接駁車！</span></div><div class="desc">不滑雪的人在飯店泡溫泉、用餐休息。</div></div></li>
+      <li><span class="time">08:45</span><span class="dot"></span><div><span class="what">退房（行李寄放在櫃檯）</span></div></li>
+      <li class="key"><span class="time">09:00</span><span class="dot"></span><div><span class="what">上雪道</span><div><span class="warn">⚠ 最晚滑到 16:15<small>否則將趕不上接駁車</small></span></div><div class="desc">不滑雪的人在飯店泡溫泉、用餐休息。</div></div></li>
       <li><span class="time">16:30</span><span class="dot"></span><div><span class="what">泡溫泉、換衣服、還雪具、領行李</span></div></li>
       <li class="key"><span class="time">18:15</span><span class="dot"></span><div><span class="what">接駁車 苗場王子飯店 → 越後湯澤站</span><div class="desc">18:55 抵達車站。</div></div></li>
       <li class="key"><span class="time">19:15</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 414 越後湯澤 → 上野</span><span class="tag amber">自由席</span><div class="desc">提早到月台排隊；20:34 抵達上野，前往下谷的 Yadoya Uguisu 入住（自助入住）。</div></div></li>
-      <li><span class="time">21:30</span><span class="dot"></span><div><span class="what">某間居酒屋（我之後會再補上資訊，我還沒找）</span></div></li>
+      <li><span class="time">21:30</span><span class="dot"></span><div><span class="what">焼貝うぐいす（Yakigai Uguisu）</span><span class="tag green">居酒屋</span><div class="desc">貝類專門居酒屋，台東區根岸1-3-21，鶯谷站步行約2分鐘；週一營業至23:00。<a href="https://tabelog.com/tw/tokyo/A1311/A131104/13132969/" target="_blank" rel="noopener noreferrer">Tabelog</a></div></div></li>
     </ul>
     <div class="day-foot"><div class="day-foot-inner"><span>住宿：<b>Yadoya Uguisu（宿家 鶯）</b>第 1 晚</span>
       <ul class="foot-bullets">
@@ -310,8 +311,8 @@
     <div class="callout"><b>記住順序：</b>1/28 在成田是「先退稅確認、後託運」。退稅商品如果先託運了，就沒辦法完成確認。</div>
   </section>
 
-  <section class="page" id="todo" aria-label="尚待辦事項" hidden>
-    <div class="sec-head"><h2>尚待辦事項</h2><span class="sub">出發前先處理</span></div>
+  <section class="page" id="todo" aria-label="行前待辦" hidden>
+    <div class="sec-head"><h2>行前待辦</h2><span class="sub">出發前先處理</span></div>
     <ul class="todo-list">
       <li><span class="todo-box" aria-hidden="true"></span><span class="todo-text">買 Esim</span></li>
       <li><span class="todo-box" aria-hidden="true"></span><span class="todo-text">買防摔褲</span></li>
@@ -321,9 +322,6 @@
     </ul>
   </section>
 
-  <footer>
-    <p>照片：苗場王子飯店、淺草寺夜景、MoN Takanawa。</p>
-  </footer>
 </main>
 
 <script>
