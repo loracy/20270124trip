@@ -138,6 +138,9 @@
   @media(max-width:560px){.tl>li{grid-template-columns:50px 22px 1fr}}
   .tl .bullets{margin:4px 0 0;padding-left:1.2em;color:var(--muted);font-size:.9rem;line-height:1.6}
   .tl .bullets li{margin:2px 0}
+  .tl .bullets li.highlight{background:var(--amber-soft);color:var(--ink);font-weight:900;border-radius:9px;padding:4px 12px 4px 7px;margin:6px 0 6px -.38em;width:fit-content;max-width:calc(100% + .38em);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--amber) 55%,transparent)}
+  .tl .bullets li.highlight::marker{color:var(--amber)}
+  .tl .bullets li.highlight .tag{margin-left:8px}
   .tl ol.numbered{list-style:decimal;padding-left:1.5em}
   .tl ol.numbered li::marker{font-weight:700;color:var(--blue-deep)}
   .tl .time{font-weight:900;color:var(--blue-deep);font-size:.92rem;text-align:right;padding-top:1px;font-variant-numeric:tabular-nums}
@@ -255,7 +258,12 @@
         </ul></div></li>
       <li class="key"><span class="time">07:30</span><span class="dot"></span><div><span class="what">Skyliner 成田機場(T3) → 京成上野站</span><div class="desc">成田機場(T3)沒有車站，先步行或搭免費接駁巴士到成田機場(T2)，Skyliner 從機場第2航廈站 07:34 出發，08:18 抵達京成上野站，走路至 JR 上野站約 5–7 分鐘，再接 08:36 新幹線</div></div></li>
       <li class="key"><span class="time">08:36</span><span class="dot"></span><div><span class="what">新幹線 TANIGAWA 81 上野 → 越後湯澤</span><span class="tag green">指定席</span><div class="desc">09:44 抵達越後湯澤</div></div></li>
-      <li class="key"><span class="time">10:10</span><span class="dot"></span><div><span class="what">越後湯澤站東口搭接駁車 → 苗場王子大飯店</span><span class="tag green">已預約成功</span><div class="desc">10:50 抵達飯店；房間 15:00 入住，先寄放行李、換裝備</div></div></li>
+      <li class="key"><span class="time">10:10</span><span class="dot"></span><div><span class="what">越後湯澤站東口搭接駁車 → 苗場王子大飯店</span><span class="tag green">已預約成功</span>
+        <ul class="bullets">
+          <li>10:50 抵達飯店</li>
+          <li class="highlight">跟櫃台登記隔天的返程接駁車<span class="tag amber">重要</span></li>
+          <li>房間 15:00 入住，先寄放行李、換裝備</li>
+        </ul></div></li>
       <li><span class="time">11:00</span><span class="dot"></span><div><span class="what">租雪具、雪衣</span></div></li>
       <li><span class="time">11:30</span><span class="dot"></span><div><span class="what">和教練約碰面</span>
         <ul class="bullets">
