@@ -152,9 +152,9 @@
   .warn small{display:block;font-size:.78rem;font-weight:700;line-height:1.45;margin-top:1px}
   .tl .desc a,.tl .bullets a,.tl .what a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 
-  /* A/B plan for restaurant items: default A; the more-vert (vertical three dots) context-menu
-     button opens a popover whose single option adopts B plan (or
-     switches back to A while B is showing) */
+  /* Multi-plan (A/B/C…) for restaurant items: default A; the more-vert (vertical three dots)
+     context-menu button opens a popover listing every other plan
+     (「採用 b plan」/「採用 c plan」, or 「切回 a plan」while an alternate is showing) */
   .plan-top{display:flex;align-items:flex-start;gap:10px}
   .plan-panels{flex:1;min-width:0}
   .plan-panel[hidden]{display:none!important}
@@ -164,8 +164,8 @@
   .plan-more-icon{width:24px;height:24px;display:block;flex:none}
   .plan-more:hover{background:var(--sky);color:var(--blue-deep)}
   .plan-more[aria-expanded="true"]{background:var(--sky);color:var(--blue-deep)}
-  .plan-wrap.is-b .plan-more{color:var(--amber)}
-  .plan-wrap.is-b .plan-more:hover,.plan-wrap.is-b .plan-more[aria-expanded="true"]{background:var(--amber-soft)}
+  .plan-wrap.is-alt .plan-more{color:var(--amber)}
+  .plan-wrap.is-alt .plan-more:hover,.plan-wrap.is-alt .plan-more[aria-expanded="true"]{background:var(--amber-soft)}
   .plan-popover{position:absolute;top:calc(100% + 2px);right:0;z-index:15;min-width:172px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px}
   .plan-popover[hidden]{display:none!important}
   .plan-popover-item{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink);background:none;border:none;border-radius:9px;padding:11px 12px;cursor:pointer;white-space:nowrap}
@@ -408,12 +408,20 @@
               <ul class="bullets">
                 <li>廻転鮨 銀座おのでら 本店 | <a href="https://maps.app.goo.gl/3rPcTvfSbDYwvgF87" target="_blank" rel="noopener noreferrer">Google Map</a></li>
               </ul></div>
-            <div class="plan-panel" data-plan="b" hidden><span class="what">待定</span><span class="tag amber plan-badge" hidden>B plan</span></div>
+            <div class="plan-panel" data-plan="b" hidden><span class="what">晚餐 本店 並木橋 Nakamura（本店 並木橋 なかむら）</span><span class="tag amber plan-badge" hidden>B plan</span>
+              <ul class="bullets">
+                <li>本店 並木橋 なかむら | <a href="https://maps.app.goo.gl/SGxBNvM2BFPXNszE7" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+              </ul></div>
+            <div class="plan-panel" data-plan="c" hidden><span class="what">晚餐 Nadaichi（なだ一）</span><span class="tag amber plan-badge" hidden>C plan</span>
+              <ul class="bullets">
+                <li>なだ一 | <a href="https://maps.app.goo.gl/9EU1WXVEZp1YBs2z7?g_st=ac" target="_blank" rel="noopener noreferrer">Google Map</a></li>
+              </ul></div>
           </div>
           <div class="plan-menu">
-            <button type="button" class="plan-more" aria-haspopup="menu" aria-expanded="false" aria-label="B plan 選項"><svg class="plan-more-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <button type="button" class="plan-more" aria-haspopup="menu" aria-expanded="false" aria-label="b / c plan 選項"><svg class="plan-more-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
             <div class="plan-popover" role="menu" hidden>
               <button type="button" class="plan-popover-item" role="menuitem">採用 b plan</button>
+              <button type="button" class="plan-popover-item" role="menuitem">採用 c plan</button>
             </div>
           </div>
         </div></div></li>
@@ -726,23 +734,28 @@
     if(window.requestAnimationFrame){ requestAnimationFrame(updateLodgingSpace); }
   });
 
-  /* A/B plan context menus: default A plan. The more-vert button opens a
-     popover with one option — 「採用 b plan」, or 「切回 a plan」 while B
-     is showing. Reusable: wrap any restaurant item in .plan-wrap with
-     .plan-panel[data-plan="a"], .plan-panel[data-plan="b"][hidden]
-     (with a hidden .plan-badge beside its title), and a .plan-menu
-     holding .plan-more +
-     .plan-popover > .plan-popover-item. State is not saved. */
+  /* Multi-plan context menus: default A plan. The more-vert button opens a
+     popover listing every other plan — 「採用 b plan」/「採用 c plan」…,
+     or 「切回 a plan」 while an alternate is showing. Reusable for any
+     number of plans: wrap any restaurant item in .plan-wrap with one
+     .plan-panel[data-plan="a"] plus .plan-panel[data-plan="b"][hidden],
+     .plan-panel[data-plan="c"][hidden], … (each alternate panel carries a
+     hidden .plan-badge beside its title), and a .plan-menu holding
+     .plan-more + .plan-popover. Popover options are generated from the
+     panels present, so adding a plan only means adding a panel.
+     State is not saved. */
   var planMenus = Array.prototype.slice.call(document.querySelectorAll('.plan-menu')).map(function(menuEl, idx){
     var wrap = menuEl.closest ? menuEl.closest('.plan-wrap') : null;
+    var panels = wrap ? Array.prototype.slice.call(wrap.querySelectorAll('.plan-panel')) : [];
+    var visible = panels.filter(function(panel){ return !panel.hidden; })[0];
     var entry = {
       wrap: wrap,
       menu: menuEl,
       btn: menuEl.querySelector('.plan-more'),
       popover: menuEl.querySelector('.plan-popover'),
-      item: menuEl.querySelector('.plan-popover-item'),
-      badge: wrap ? wrap.querySelector('.plan-badge') : null,
-      showB: false
+      panels: panels,
+      items: [],
+      current: visible ? visible.getAttribute('data-plan') : 'a'
     };
     if(entry.popover && !entry.popover.id) entry.popover.id = 'plan-popover-' + idx;
     if(entry.btn && entry.popover) entry.btn.setAttribute('aria-controls', entry.popover.id);
@@ -759,27 +772,53 @@
     });
   }
 
+  function planOptionLabel(target){
+    return target === 'a' ? '切回 a plan' : '採用 ' + target + ' plan';
+  }
+
+  function renderPlanOptions(entry){
+    if(!entry.popover) return;
+    entry.popover.innerHTML = '';
+    entry.items = entry.panels
+      .map(function(panel){ return panel.getAttribute('data-plan'); })
+      .filter(function(plan){ return plan && plan !== entry.current; })
+      .map(function(target){
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'plan-popover-item';
+        item.setAttribute('role', 'menuitem');
+        item.textContent = planOptionLabel(target);
+        item.addEventListener('click', function(e){
+          setPlan(entry, target);
+          setPlanPopover(entry, false);
+          if(e.detail === 0 && entry.btn) entry.btn.focus();
+        });
+        entry.popover.appendChild(item);
+        return item;
+      });
+  }
+
+  function setPlan(entry, target){
+    entry.current = target;
+    if(entry.wrap) entry.wrap.classList.toggle('is-alt', target !== 'a');
+    entry.panels.forEach(function(panel){
+      var isTarget = panel.getAttribute('data-plan') === target;
+      panel.hidden = !isTarget;
+      var badge = panel.querySelector('.plan-badge');
+      if(badge) badge.hidden = !(isTarget && target !== 'a');
+    });
+    renderPlanOptions(entry);
+  }
+
   planMenus.forEach(function(entry){
-    if(!entry.btn || !entry.popover || !entry.item) return;
+    if(!entry.btn || !entry.popover || entry.panels.length < 2) return;
+    renderPlanOptions(entry);
     entry.btn.addEventListener('click', function(e){
       var willOpen = entry.popover.hidden;
       closeAllPlanPopovers(entry);
       setPlanPopover(entry, willOpen);
       /* Keyboard activation (detail 0) moves focus into the menu */
-      if(willOpen && e.detail === 0) entry.item.focus();
-    });
-    entry.item.addEventListener('click', function(e){
-      entry.showB = !entry.showB;
-      if(entry.wrap){
-        entry.wrap.classList.toggle('is-b', entry.showB);
-        Array.prototype.slice.call(entry.wrap.querySelectorAll('.plan-panel')).forEach(function(panel){
-          panel.hidden = (panel.getAttribute('data-plan') === 'b') !== entry.showB;
-        });
-      }
-      if(entry.badge) entry.badge.hidden = !entry.showB;
-      entry.item.textContent = entry.showB ? '切回 a plan' : '採用 b plan';
-      setPlanPopover(entry, false);
-      if(e.detail === 0) entry.btn.focus();
+      if(willOpen && e.detail === 0 && entry.items[0]) entry.items[0].focus();
     });
   });
 
