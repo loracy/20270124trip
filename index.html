@@ -84,7 +84,7 @@
   @media(max-width:480px){
     .nav-inner{padding:8px 6px;gap:2px}
     .nav-inner{gap:2px}
-    .nav button{padding:8px 5px;font-size:.76rem;gap:2px}
+    .nav button{padding:8px 4px;font-size:.76rem;gap:2px}
     #dayBtn{gap:3px}
     .nav .menu-item{padding:10px 12px}
     .nav .font-toggle{gap:6px;padding:8px 6px 8px 8px}
@@ -226,6 +226,46 @@
   .todo-list>li.done .todo-text label{color:var(--muted);text-decoration:line-through}
   .todo-link{display:block;margin-top:2px;font-weight:500;font-size:.9rem;color:var(--blue);text-underline-offset:3px;word-break:break-all}
 
+  /* Wishlist page ("想買"): personal todo list stored per browser.
+     Unchecked items stay on top; checked items sort to the bottom, greyed out */
+  .wish-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .wish-list:empty{display:none}
+  .wish-list>li{display:flex;gap:14px;align-items:center;padding:14px 14px 14px 20px;border-top:1px solid var(--line)}
+  .wish-list>li:first-child{border-top:none}
+  .wish-check{flex:none;width:22px;height:22px;margin:0;cursor:pointer;accent-color:var(--blue)}
+  .wish-check:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .wish-text{flex:1;min-width:0;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .wish-text label{cursor:pointer}
+  .wish-list>li.done{background:var(--surface2)}
+  .wish-list>li.done .wish-check{accent-color:var(--muted)}
+  .wish-list>li.done .wish-text{color:var(--muted);text-decoration:line-through;font-weight:500}
+  .wish-del{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;color:var(--muted);background:none;border:none;border-radius:50%;cursor:pointer;font-size:1.05rem;line-height:1;transition:background .15s ease,color .15s ease}
+  .wish-del:hover{background:var(--red-soft);color:var(--red)}
+  .wish-empty{margin:0;padding:30px 20px;text-align:center;color:var(--muted);font-weight:700;background:var(--surface);border:1.5px dashed var(--line);border-radius:18px}
+  .wish-empty[hidden]{display:none!important}
+  .wish-add{margin-top:14px}
+  .wish-add-btn{width:100%;min-height:52px;font:inherit;font-weight:900;font-size:1rem;color:var(--blue-deep);background:var(--surface);border:1.5px dashed color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:18px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+  .wish-add-btn:hover{background:var(--sky);border-color:var(--blue)}
+  .wish-add-btn[hidden]{display:none!important}
+  .wish-form{display:flex;gap:8px}
+  .wish-form[hidden]{display:none!important}
+  .wish-input{flex:1;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--blue);border-radius:14px;padding:11px 15px}
+  .wish-input::placeholder{color:var(--muted)}
+  .wish-input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .wish-submit,.wish-done{flex:none;font:inherit;font-weight:900;border-radius:14px;padding:11px 18px;cursor:pointer;min-height:48px}
+  .wish-submit{color:var(--on-blue);background:var(--blue);border:1.5px solid var(--blue)}
+  .wish-submit:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+  .wish-done{color:var(--muted);background:var(--surface);border:1.5px solid var(--line)}
+  .wish-done:hover{background:var(--sky);color:var(--blue-deep)}
+  html.big-text .wish-check{width:26px;height:26px}
+  html.big-text .wish-list>li{padding:18px 14px 18px 20px}
+  html.big-text .wish-del{width:46px;height:46px}
+  html.big-text .wish-add-btn{min-height:60px}
+  @media(max-width:480px){
+    .wish-list>li{padding:12px 8px 12px 16px;gap:11px}
+    .wish-submit,.wish-done{padding:11px 13px}
+  }
+
 
 
   @media print{
@@ -236,8 +276,9 @@
     .day-foot{position:static;box-shadow:none;margin-top:16px;border:1px solid var(--line);border-radius:14px}
     .foot-icon{display:none}
     .foot-bullets[hidden]{display:block!important}
-    .card,.todo-list{box-shadow:none}
+    .card,.todo-list,.wish-list{box-shadow:none}
     .plan-menu{display:none}
+    .wish-add,.wish-del{display:none}
   }
 </style>
 <noscript><style>
@@ -247,6 +288,7 @@
   .foot-bullets[hidden]{display:block!important}
   .menu{display:none}
   .plan-menu{display:none}
+  .wish-add{display:none}
   .wrap{padding-bottom:56px}
 </style></noscript>
 </head>
@@ -274,6 +316,7 @@
   <button type="button" class="tab-btn" data-target="customs">入出境</button>
   <button type="button" class="tab-btn" data-target="roles">姐弟分工</button>
   <button type="button" class="tab-btn" data-target="todo">行前待辦</button>
+  <button type="button" class="tab-btn" data-target="wishlist">想買</button>
   <button type="button" class="font-toggle" id="fontToggle" role="switch" aria-checked="false" aria-label="字大"><span class="font-toggle-label" aria-hidden="true">字大</span><span class="switch" aria-hidden="true"><span class="switch-knob"></span></span></button>
 </div></nav>
 
@@ -650,6 +693,20 @@
     </ul>
   </section>
 
+  <section class="page" id="wishlist" aria-label="想買" hidden>
+    <div class="sec-head"><h2>想買</h2><span class="sub">清單存在各自的瀏覽器，彼此看不到</span></div>
+    <ul class="wish-list" id="wishList"></ul>
+    <p class="wish-empty" id="wishEmpty" hidden>還沒有想買的東西<br>按下面的「+ 新增」加第一項</p>
+    <div class="wish-add">
+      <button type="button" class="wish-add-btn" id="wishAddBtn">+ 新增</button>
+      <form class="wish-form" id="wishForm" hidden>
+        <input type="text" class="wish-input" id="wishInput" placeholder="想買什麼？" aria-label="想買的東西" autocomplete="off" enterkeyhint="done" maxlength="100">
+        <button type="submit" class="wish-submit">加入</button>
+        <button type="button" class="wish-done" id="wishDoneBtn">完成</button>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -923,6 +980,141 @@
     });
   });
 
+
+  /* Wishlist ("想買"): personal todo list kept in this browser's
+     localStorage only, so each family member sees just their own list.
+     Unchecked items stay on top in the order they were added; checking
+     an item moves it to the bottom greyed out (most recently checked
+     last), and unchecking returns it to the unfinished group. */
+  var WISH_KEY = 'naeba-tokyo-2027-wishlist-v1';
+  var wishList = document.getElementById('wishList');
+  var wishEmpty = document.getElementById('wishEmpty');
+  var wishAddBtn = document.getElementById('wishAddBtn');
+  var wishForm = document.getElementById('wishForm');
+  var wishInput = document.getElementById('wishInput');
+  var wishDoneBtn = document.getElementById('wishDoneBtn');
+
+  function loadWishItems(){
+    try {
+      var raw = window.localStorage.getItem(WISH_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(parsed)) return [];
+      return parsed.filter(function(item){
+        return item && typeof item.text === 'string' && item.text.trim() !== '';
+      }).map(function(item){
+        return {
+          id: String(item.id || ''),
+          text: item.text,
+          done: !!item.done,
+          doneAt: typeof item.doneAt === 'number' ? item.doneAt : 0
+        };
+      });
+    } catch(e){ return []; }
+  }
+  function saveWishItems(){
+    try { window.localStorage.setItem(WISH_KEY, JSON.stringify(wishItems)); } catch(e){}
+  }
+  var wishItems = loadWishItems();
+
+  function sortedWishItems(){
+    var open = wishItems.filter(function(item){ return !item.done; });
+    var done = wishItems.filter(function(item){ return item.done; })
+      .sort(function(a, b){ return a.doneAt - b.doneAt; });
+    return open.concat(done);
+  }
+
+  function renderWishList(focusId){
+    wishList.innerHTML = '';
+    sortedWishItems().forEach(function(item){
+      var li = document.createElement('li');
+      if(item.done) li.className = 'done';
+
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.className = 'wish-check';
+      box.id = 'wish-' + item.id;
+      box.checked = item.done;
+      box.setAttribute('aria-label', item.text);
+      box.addEventListener('change', function(){
+        item.done = box.checked;
+        item.doneAt = box.checked ? Date.now() : 0;
+        saveWishItems();
+        renderWishList(item.id);
+      });
+
+      var text = document.createElement('span');
+      text.className = 'wish-text';
+      var label = document.createElement('label');
+      label.setAttribute('for', box.id);
+      label.textContent = item.text;
+      text.appendChild(label);
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'wish-del';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', '刪除「' + item.text + '」');
+      del.addEventListener('click', function(){
+        var rendered = sortedWishItems();
+        var idx = rendered.indexOf(item);
+        wishItems = wishItems.filter(function(other){ return other !== item; });
+        saveWishItems();
+        var remaining = sortedWishItems();
+        var next = remaining[Math.min(idx, remaining.length - 1)];
+        renderWishList(next ? next.id : null);
+        if(!next) wishAddBtn.focus();
+      });
+
+      li.appendChild(box);
+      li.appendChild(text);
+      li.appendChild(del);
+      wishList.appendChild(li);
+    });
+    wishEmpty.hidden = wishItems.length > 0;
+    if(focusId){
+      var target = document.getElementById('wish-' + focusId);
+      if(target) target.focus({ preventScroll: true });
+    }
+  }
+  renderWishList(null);
+
+  function openWishForm(){
+    wishAddBtn.hidden = true;
+    wishForm.hidden = false;
+    wishInput.focus();
+  }
+  function closeWishForm(){
+    wishForm.hidden = true;
+    wishAddBtn.hidden = false;
+    wishInput.value = '';
+  }
+  wishAddBtn.addEventListener('click', openWishForm);
+  wishDoneBtn.addEventListener('click', function(){
+    closeWishForm();
+    wishAddBtn.focus();
+  });
+  wishInput.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeWishForm();
+      wishAddBtn.focus();
+    }
+  });
+  wishForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = wishInput.value.trim();
+    if(!text){ wishInput.focus(); return; }
+    wishItems.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+      text: text,
+      done: false,
+      doneAt: 0
+    });
+    saveWishItems();
+    renderWishList(null);
+    /* Stay open so several items can be entered in a row;「完成」closes */
+    wishInput.value = '';
+    wishInput.focus();
+  });
 
   var initial = (location.hash || '').replace('#', '');
   var known = pages.some(function(p){ return p.id === initial; });
